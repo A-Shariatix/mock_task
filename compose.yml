@@ -5,6 +5,13 @@ services:
         container_name: code-test
         ports:
             - "8000:8000"
+#        healthcheck:
+#            test: ["CMD", "curl", "localhost:8000/heatlh"]
+#            interval: 5s
+#            timeout: 5s
+#            retries: 3
+#            start_period: 30s
+#            start_interval: 5s
         depends_on:
             pg-mock-task:
                 condition: service_healthy
@@ -37,6 +44,13 @@ services:
         container_name: redis-test
         ports:
             - "6379:6379"
+        healthcheck:
+            test: ["CMD", "redis-cli", "ping"]
+            interval: 5s
+            timeout: 5s
+            retries: 3
+            start_period: 30s
+            start_interval: 5s
         volumes:
             - redis_db:/data
         networks:
