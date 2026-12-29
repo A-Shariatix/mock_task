@@ -1,7 +1,7 @@
 name: api-test
 services:
     code-mock-task:
-        image: code:1.0.5
+        image: code:latest
         container_name: code-test
         ports:
             - "8000:8000"
