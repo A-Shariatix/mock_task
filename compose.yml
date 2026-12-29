@@ -51,12 +51,12 @@ services:
             retries: 3
             start_period: 30s
             start_interval: 5s
-        volumes:
-            - redis_db:/data
+#        volumes:
+#            - redis_db:/data
         networks:
             - default_net
 volumes:
-    redis_db:
+#    redis_db:
     pg_db:
 networks:
     default_net:

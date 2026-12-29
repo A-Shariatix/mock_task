@@ -11,3 +11,6 @@ This project is a simple task of provisioning SQL/NoSQL DBs, and a code to provi
 - [ ] Provide secure communication (TLS on all services)
 - [ ] Mount customized configuration for DBs
 - [ ] 
+
+### Interesting point (worth further investigation)
+- I tried changing the compose file's path and trying to run it again, and it worked. I expected it not to, because I thought the project name is based on filesystem path. Yet because of the `name` directive, the project is explicitly named and therefore does not rely on file path.
