@@ -1,17 +1,17 @@
 name: api-test
 services:
     code-mock-task:
-        image: code:1.0.3
+        image: code:1.0.5
         container_name: code-test
         ports:
             - "8000:8000"
-#        healthcheck:
-#            test: ["CMD", "curl", "localhost:8000/heatlh"]
-#            interval: 5s
-#            timeout: 5s
-#            retries: 3
-#            start_period: 30s
-#            start_interval: 5s
+        healthcheck:
+            test: ["CMD", "curl", "localhost:8000/heatlh"]
+            interval: 5s
+            timeout: 5s
+            retries: 3
+            start_period: 30s
+            start_interval: 5s
         depends_on:
             pg-mock-task:
                 condition: service_healthy
