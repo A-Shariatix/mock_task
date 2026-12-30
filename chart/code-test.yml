@@ -1,0 +1,32 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: dbhealthchecker
+  labels:
+    stack: app
+    function: healthchecker    
+spec:
+  strategy:
+    type: Recreate
+  replicas: 1
+  selector:
+    matchLabels:
+      stack: app-template
+  template:
+    metadata:
+      labels:
+        stack: app-template
+        function: healthchecker-template
+    spec:
+      containers:
+      - name: dbhealthcheckercontainers
+        image: offreg.local.astek.ir/temporary/shariaty/api:v0.1.0
+        ports:
+        - containerPort: 8000
+        resources:
+          requests:
+            memory: "128Mi"
+            cpu: "250m"
+          limits:
+            memory: "256Mi"
+            cpu: "500m"

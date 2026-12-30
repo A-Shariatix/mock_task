@@ -1,0 +1,51 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: pg-test
+  labels:
+    software: postgres
+    stack: db
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      software: postgresdb
+      stack: db 
+  template:
+    metadata:
+      labels:
+        software: postgresdb
+        stack: db
+    spec:
+      containers:
+      - name: postgresdb
+        image: offreg.local.astek.ir/library/postgres:18
+        ports:
+        - containerPort: 5432 #This part is documenation only
+        env:
+        - name: POSTGRES_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: secretofpg
+              key: password
+        - name: POSTGRES_USERNAME
+          valueFrom:
+            secretKeyRef:
+              name: secretofpg
+              key: username
+        resources:
+          requests:
+            memory: "128Mi"
+            cpu: "0.25"
+          limits:
+            memory: "512Mi"
+            cpu: "0.5"
+        volumeMounts:
+          - name: pg-vm-data
+            mountPath: /var/lib/postgresql
+      volumes:
+        - name: pg-vm-data
+          persistentVolumeClaim:
+            claimName: pvc-pg
